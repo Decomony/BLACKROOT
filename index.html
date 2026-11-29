@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050807">
+<title>BLACKROOT | Cybersecurity Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<header>
+  <div class="logo">BLACKROOT<span>_</span></div>
+  <div class="topright"><span class="online">● SYSTEM ONLINE</span><span id="clock">--:--:--</span><button id="adminOpen" class="outline">OWNER LOGIN</button></div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">CYBERSECURITY CONTROL CENTER</p>
+    <h1>Security operations dashboard</h1>
+    <p id="announcement" class="muted">Loading site announcement…</p>
+  </section>
+
+  <section class="stats">
+    <article class="card"><small>SYSTEM STATUS</small><strong class="big">ONLINE</strong><span class="muted">Dashboard operational</span></article>
+    <article class="card"><small>LOCAL TIME</small><strong class="big" id="time">--:--:--</strong><span class="muted">Live clock</span></article>
+    <article class="card"><small>BROWSER</small><strong class="big" id="browser">DETECTING</strong><span class="muted">Your current browser</span></article>
+  </section>
+
+  <section class="card terminal-card">
+    <div class="cardhead"><h2>Terminal</h2><span class="tag">LOCAL SIMULATOR</span></div>
+    <div id="terminal" class="terminal" aria-live="polite">
+      <div>BLACKROOT TERMINAL v1.0</div>
+      <div>Welcome. Type <b>help</b> to see commands.</div>
+    </div>
+    <form id="terminalForm" class="commandline"><span>&gt;_</span><input id="command" autocomplete="off" placeholder="Type help…" aria-label="Terminal command"><button>RUN</button></form>
+  </section>
+
+  <section class="tools">
+    <article class="card">
+      <div class="cardhead"><h2>Password strength</h2><span class="tag">LOCAL</span></div>
+      <input id="password" type="password" placeholder="Test a password" autocomplete="off">
+      <div class="meter"><span id="strengthBar"></span></div>
+      <p id="passwordResult" class="result muted">Your password is checked in this browser only.</p>
+      <button id="togglePassword" class="outline">SHOW / HIDE</button>
+    </article>
+
+    <article class="card">
+      <div class="cardhead"><h2>Public IP lookup</h2><span class="tag">EXTERNAL API</span></div>
+      <input id="ipInput" placeholder="IP address (optional)">
+      <button id="lookupIP">LOOK UP IP</button>
+      <pre id="ipResult" class="result muted">Ready. Leave blank to look up your public IP.</pre>
+    </article>
+
+    <article class="card">
+      <div class="cardhead"><h2>Network scan demo</h2><span class="tag">SIMULATION</span></div>
+      <p class="muted">A visual demo only. It does not contact or scan devices.</p>
+      <button id="startScan">START SIMULATION</button>
+      <p id="scanResult" class="result muted">Scanner ready.</p>
+    </article>
+
+    <article class="card">
+      <div class="cardhead"><h2>Password generator</h2><span class="tag">LOCAL</span></div>
+      <p class="muted">Creates a random 20-character password using your browser's secure random generator.</p>
+      <button id="generatePassword">GENERATE</button>
+      <input id="generatedPassword" readonly placeholder="Generated password">
+      <button id="copyPassword" class="outline">COPY</button>
+      <p id="copyResult" class="result muted"></p>
+    </article>
+  </section>
+
+  <section class="card activity-card">
+    <div class="cardhead"><h2>Activity log</h2><span class="tag">RECENT EVENTS</span></div>
+    <div id="activityLog" class="log muted">Dashboard ready.</div>
+  </section>
+  <footer>BLACKROOT CYBERSECURITY · Use security tools only on systems you own or are authorized to test.</footer>
+</main>
+
+<div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modalbox">
+    <button id="closeAdmin" class="close" aria-label="Close">×</button>
+    <section id="loginPanel">
+      <p class="eyebrow">RESTRICTED AREA</p><h2 id="adminTitle">Owner administration</h2>
+      <p class="muted">Sign in with the owner credentials configured by the site operator.</p>
+      <form id="loginForm">
+        <label>Admin username<input id="adminUsername" required autocomplete="username"></label>
+        <label>Admin password<input id="adminPassword" type="password" required autocomplete="current-password"></label>
+        <button class="full">SIGN IN</button>
+      </form>
+      <p id="loginMessage" class="result"></p>
+    </section>
+    <section id="adminPanel" class="hidden">
+      <p class="eyebrow">OWNER CONTROL PANEL</p><h2>Welcome, owner</h2>
+      <p class="muted">You are signed in as <b id="ownerName"></b>.</p>
+      <label>Public announcement<input id="announcementEdit" maxlength="240"></label>
+      <button id="saveAnnouncement" class="full">SAVE ANNOUNCEMENT</button>
+      <h3>Recent server activity</h3>
+      <div id="adminActivity" class="adminlog">Loading…</div>
+      <button id="logout" class="outline full">LOG OUT</button>
+      <p id="adminMessage" class="result"></p>
+    </section>
+  </div>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>
